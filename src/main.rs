@@ -1,9 +1,11 @@
 use std::io;
 
 fn check_palindrome(words: &str) -> String {
-    // Clean the word
-    let cleaned = words.to_lowercase();
-    if cleaned == cleaned.chars().rev().collect::<String>() {
+    // convert the word to lowercase
+    let words_to_lower = words.to_lowercase();
+
+    // check if thew
+    if words_to_lower == words_to_lower.chars().rev().collect::<String>() {
         return format!("Yes, the words ({}) are palindrome", words);
     } else {
         return format!("Yes, the words ({}) are not palindrome", words);
