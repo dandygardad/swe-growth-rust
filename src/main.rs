@@ -1,21 +1,14 @@
 use std::io;
 
-fn check_palindrome(words: &str) -> String {
-    // convert the word to lowercase
-    let words_to_lower = words.to_lowercase();
+use crate::helper::check_palindrome::check_palindrome;
 
-    // check if thew
-    if words_to_lower == words_to_lower.chars().rev().collect::<String>() {
-        return format!("Yes, the words ({}) are palindrome", words);
-    } else {
-        return format!("Yes, the words ({}) are not palindrome", words);
-    }
-}
+mod helper;
 
 fn main() {
     println!("== WELCOME TO PALINDROME CHECKER ==");
 
-    while true {
+    // Set to infinite loop, after get the result, user keep input it until type '\exit'
+    loop {
         let mut words = String::new();
         println!("Enter words to check if palindrome (type '\\exit' for exit):");
         io::stdin()
